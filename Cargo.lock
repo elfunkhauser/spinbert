@@ -5144,11 +5144,11 @@ dependencies = [
 
 [[package]]
 name = "training-core"
-version = "0.1.2"
+version = "0.1.3"
 
 [[package]]
 name = "training-desktop"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "block2",
  "btleplug",

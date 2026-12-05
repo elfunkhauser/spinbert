@@ -4,6 +4,19 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-05
+
+### Changed
+
+- Marked FIT exports and Strava uploads as “Recorded with Spinbert”.
+- Added the official “Connect with Strava” button and styled the local connection confirmation page.
+- Made Strava available in builds configured with a service URL and documented self-hosting.
+- Bundled complete third-party license notices, including Android.
+
+### Added
+
+- Documented network requests and added a code of conduct, pull request template and changelog for contributors.
+
 ## [0.1.2] - 2026-12-05
 
 ### Changed
@@ -28,7 +41,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Published the first macOS and Windows installers on GitHub Releases. This release includes smart trainer control, structured workouts, local ride history, FIT export, optional Strava upload and phone remote control.
 
-[Unreleased]: https://github.com/elfunkhauser/spinbert/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/elfunkhauser/spinbert/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/elfunkhauser/spinbert/releases/tag/v0.1.3
 [0.1.2]: https://github.com/elfunkhauser/spinbert/releases/tag/v0.1.2
 [0.1.1]: https://github.com/elfunkhauser/spinbert/releases/tag/v0.1.1
 [0.1.0]: https://github.com/elfunkhauser/spinbert/releases/tag/v0.1.0
