@@ -95,13 +95,79 @@ function connectionPage(title, message, status) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10172e">
   <title>${title} | Spinbert</title>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/brand-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/brand.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #10172e;
+      --text: #10172e;
+      --muted: #493b28;
+      --sun: #ffc93c;
+      font-family: system-ui, sans-serif;
+      background: var(--background);
+    }
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 1rem;
+      box-sizing: border-box;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 0%, #2b2238, transparent 65%);
+    }
+    .brand-panel {
+      box-sizing: border-box;
+      width: min(100%, 35rem);
+      padding: clamp(1.5rem, 7vw, 3.75rem);
+      border-radius: 1.5rem;
+      background: var(--sun);
+      color: var(--text);
+      box-shadow: 0 24px 65px rgb(0 0 0 / .25);
+    }
+    .brand-mark {
+      display: block;
+      width: 3.5rem;
+      height: auto;
+      margin-bottom: 1.5rem;
+    }
+    .eyebrow {
+      margin: 0;
+      font-size: .8rem;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: .45rem 0 1rem;
+      font-size: clamp(2.15rem, 7vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+    .description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+    strong { color: var(--text); }
+  </style>
 </head>
 <body>
   <main class="brand-panel">
-    <img class="brand-mark" src="/brand-mark.svg" width="56" height="56" alt="">
+    <svg xmlns="http://www.w3.org/2000/svg" class="brand-mark" width="56" height="56" aria-hidden="true" viewBox="0 0 256 256">
+      <rect width="256" height="256" rx="57" fill="#ffc93c"/>
+      <g transform="translate(128 128) rotate(-10) scale(0.94) translate(-128 -128)">
+        <circle cx="128" cy="128" r="106" fill="#ffffff"/>
+        <circle cx="128" cy="128" r="84" fill="none" stroke="#2a2f3a" stroke-width="10"/>
+        <circle cx="128" cy="128" r="84" fill="none" stroke="#ff7a59" stroke-width="4" stroke-dasharray="50 213.9" transform="rotate(20 128 128)"/>
+        <circle cx="128" cy="128" r="91" fill="none" stroke="#d9b38c" stroke-width="3"/>
+        <circle cx="128" cy="128" r="96" fill="none" stroke="#1d2b53" stroke-width="8"/>
+        <circle cx="128" cy="128" r="76" fill="#ff7a59"/>
+        <rect x="96" y="98" width="18" height="30" rx="9" fill="#1d2b53"/>
+        <rect x="142" y="98" width="18" height="30" rx="9" fill="#1d2b53"/>
+        <path d="M102 150 Q128 172 154 150" fill="none" stroke="#1d2b53" stroke-width="10" stroke-linecap="round"/>
+      </g>
+    </svg>
     <p class="eyebrow">Spinbert × Strava</p>
     <h1>${title}</h1>
     <p class="description">${message}</p>
@@ -112,7 +178,7 @@ function connectionPage(title, message, status) {
     headers: {
       ...browserHeaders,
       "Content-Type": "text/html; charset=utf-8",
-      "Content-Security-Policy": "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
       "X-Content-Type-Options": "nosniff",
     },
   });

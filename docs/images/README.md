@@ -2,7 +2,7 @@
 
 The five WebP screenshots were copied unchanged from the Spinbert website repository's `assets/` directory. They were captured from the app's local mocked development preview using simulated data. They are illustrative UI previews, not real ride records or hardware acceptance evidence. Phone and tablet screenshots do not establish native mobile support.
 
-`brand-mark.svg` was copied unchanged from this repository's `site/brand-mark.svg`.
+`brand-mark.svg` is identical to the [in-app mark](../../apps/desktop/public/brand-mark.svg).
 
 For the app icons, installer artwork and bundled font sources, see the [asset inventory](../licensing.md#bundled-assets).
 

@@ -11,7 +11,7 @@ Spinbert is a local-first indoor cycling app for smart trainers: live trainer te
 | `crates/training-core/` | Independent Rust training logic and protocol decoding |
 | `apps/desktop/` | React + TypeScript + Vite UI, generated IPC bindings and the Tauri 2 native host (`src-tauri/`) |
 | `services/strava/` | Optional Strava integration service and offline contract tests |
-| `site/` | Static product site |
+| `site/` | Vercel config that forwards Strava OAuth callbacks and webhooks to the Strava service |
 | `scripts/` | Repository checks, release and hardware diagnostics |
 | `docs/` | Architecture, protocols, acceptance records and decisions |
 

@@ -12,7 +12,7 @@ You should get a first reply within seven days. Please give us reasonable time t
 
 ## Scope
 
-In scope: the desktop and mobile app, the Rust core, the Strava integration service in `services/strava/`, the product site in `site/` and the release scripts.
+In scope: the desktop and mobile app, the Rust core, the Strava integration service in `services/strava/`, the Vercel configuration in `site/` that forwards Strava OAuth callbacks and webhooks to the service, and the release scripts.
 
 Out of scope: vulnerabilities in trainers, sensors, controllers or third-party services such as Strava. Report those to their vendors.
 
