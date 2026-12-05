@@ -1,0 +1,112 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # CI builds from scratch or a restored cache; incremental artifacts only cost runner disk.
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  core:
+    name: Independent core
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable action, explicit toolchain
+        with:
+          toolchain: 1.99.0
+          components: rustfmt, clippy
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .node-version
+          # The root packageManager field would enable pnpm caching before Corepack installs pnpm.
+          package-manager-cache: false
+      - run: node scripts/check-core-isolation.mjs
+      - name: Verify Strava API contract with offline fixtures
+        run: node --test services/strava/*.test.mjs
+      - name: Build the Strava service image
+        run: docker build services/strava
+      - run: cargo fmt --all -- --check
+      - run: cargo test -p training-core --locked
+
+  desktop:
+    name: Desktop (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d
+        with:
+          toolchain: 1.99.0
+          components: clippy
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .node-version
+          # The root packageManager field would enable pnpm caching before Corepack installs pnpm.
+          package-manager-cache: false
+      - name: Free Linux runner disk
+        # The desktop test, Android check, clippy and debug build outgrow the default free space; the Android NDK stays.
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+      - name: Install Linux native prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libdbus-1-dev
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: desktop-${{ github.repository }}-${{ runner.os }}-${{ runner.arch }}-rust-1.99.0-${{ hashFiles('Cargo.lock') }}
+      # Corepack reads the pnpm version from the package.json in the working directory.
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+        working-directory: apps/desktop
+      - name: Type-check the Strava client
+        if: runner.os == 'Linux'
+        run: apps/desktop/node_modules/.bin/tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --allowImportingTsExtensions services/strava/client.ts
+      - run: pnpm build
+        working-directory: apps/desktop
+      - run: pnpm test
+        working-directory: apps/desktop
+      - name: Check iOS host
+        if: runner.os == 'macOS'
+        run: |
+          rustup target add aarch64-apple-ios
+          cargo check -p training-desktop --target aarch64-apple-ios --locked
+      - name: Check Android host
+        if: runner.os == 'Linux'
+        run: |
+          rustup target add aarch64-linux-android
+          toolchain="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          export CC_aarch64_linux_android="$toolchain/aarch64-linux-android26-clang"
+          export AR_aarch64_linux_android="$toolchain/llvm-ar"
+          cargo check -p training-desktop --target aarch64-linux-android --locked
+      - run: cargo test -p training-desktop --locked
+      - name: Reject generated DTO drift
+        run: git diff --exit-code -- apps/desktop/src/generated/bindings.ts
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Build native executable (not hardware acceptance)
+        # PowerShell's pnpm.ps1 shim consumes the Cargo `--` separator.
+        shell: bash
+        working-directory: apps/desktop
+        run: pnpm tauri build --debug --no-bundle --ci --config '{"build":{"beforeBuildCommand":""}}' -- --locked

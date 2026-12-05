@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "phone-remote",
+  "description": "Pair a phone and control the local ride from the main window.",
+  "windows": [
+    "main"
+  ],
+  "platforms": [
+    "macOS",
+    "windows",
+    "linux"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-phone-settings",
+    "allow-configure-phone",
+    "allow-publish-phone-status",
+    "allow-apply-phone-command",
+    "allow-phone-result"
+  ]
+}

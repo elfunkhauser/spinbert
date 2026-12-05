@@ -1,0 +1,23 @@
+{
+  "identifier": "mobile-remote",
+  "description": "Control the paired laptop from the phone.",
+  "platforms": [
+    "iOS",
+    "android"
+  ],
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "barcode-scanner:allow-scan",
+    "barcode-scanner:allow-cancel",
+    "barcode-scanner:allow-check-permissions",
+    "barcode-scanner:allow-request-permissions",
+    "allow-laptop-state",
+    "allow-laptop-mode",
+    "allow-pair-laptop",
+    "allow-laptop-command"
+  ]
+}

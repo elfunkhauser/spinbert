@@ -1,0 +1,40 @@
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Zlib",
+]
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+    "aarch64-apple-ios",
+    "aarch64-linux-android",
+]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+
+# ring ships separate terms for its own code, BoringSSL and once_cell.
+[ring.clarify]
+license = "Apache-2.0 AND ISC AND MIT"
+files = [
+    { path = "LICENSE-BoringSSL", license = "Apache-2.0", checksum = "005fc765ddc5115da796cca915baa9557abae13ff35e0a47c47affc56f6c414d" },
+    { path = "LICENSE-other-bits", license = "ISC", checksum = "f025ccfb7dfb6bdfedc75ca0f67acc69e6fb4998143d834f7c2f38a29989680f" },
+    { path = "src/polyfill/once_cell/LICENSE-MIT", license = "MIT", checksum = "6ee2ed6c77710de911761acd5fc1ad1da00f476beb1a7ef27e78c2d1858deafc" },
+]
+
+# Preserve the complete composite license files and their copyright notices.
+[aws-lc-rs.clarify]
+license = "ISC AND (Apache-2.0 OR ISC)"
+files = [
+    { path = "LICENSE", license = "ISC", checksum = "b50b376e7d24a0598488b730c3034ffcd0b58dd36c0913a24b9903a3cfd04bf7" },
+]
+
+[aws-lc-sys.clarify]
+license = "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)"
+files = [
+    { path = "LICENSE", license = "ISC", checksum = "728536b4160e051f86d7c9c388f704866b3d512cd7df97ac3516c65279523c4e" },
+]

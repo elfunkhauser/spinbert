@@ -1,0 +1,360 @@
+{
+  "variants": [
+    "arm64ReleaseRuntimeClasspath",
+    "armReleaseRuntimeClasspath",
+    "universalReleaseRuntimeClasspath",
+    "x86ReleaseRuntimeClasspath",
+    "x86_64ReleaseRuntimeClasspath"
+  ],
+  "artifacts": {
+    "androidx.activity:activity-ktx:1.10.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.activity:activity:1.10.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.annotation:annotation-experimental:1.4.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.annotation:annotation-jvm:1.9.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.appcompat:appcompat-resources:1.7.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.appcompat:appcompat:1.7.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.arch.core:core-common:2.2.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.arch.core:core-runtime:2.2.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.browser:browser:1.8.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.camera.featurecombinationquery:featurecombinationquery:1.5.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.camera:camera-camera2:1.5.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.camera:camera-core:1.5.1": {
+      "license": "Apache-2.0 AND BSD-3-Clause (libyuv)"
+    },
+    "androidx.camera:camera-lifecycle:1.5.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.camera:camera-video:1.5.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.camera:camera-view:1.5.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.cardview:cardview:1.0.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.collection:collection-jvm:1.4.2": {
+      "license": "Apache-2.0"
+    },
+    "androidx.concurrent:concurrent-futures-ktx:1.1.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.concurrent:concurrent-futures:1.1.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.constraintlayout:constraintlayout-core:1.0.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.constraintlayout:constraintlayout:2.1.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.coordinatorlayout:coordinatorlayout:1.1.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.core:core-ktx:1.13.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.core:core-viewtree:1.0.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.core:core:1.13.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.cursoradapter:cursoradapter:1.0.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.customview:customview:1.1.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.drawerlayout:drawerlayout:1.1.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.dynamicanimation:dynamicanimation:1.1.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.emoji2:emoji2-views-helper:1.3.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.emoji2:emoji2:1.3.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.exifinterface:exifinterface:1.3.2": {
+      "license": "Apache-2.0"
+    },
+    "androidx.fragment:fragment:1.5.4": {
+      "license": "Apache-2.0"
+    },
+    "androidx.graphics:graphics-shapes-android:1.0.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.interpolator:interpolator:1.0.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-common-jvm:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-livedata-core:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-livedata:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-process:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-runtime-android:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-viewmodel-android:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-viewmodel:2.10.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.loader:loader:1.0.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.profileinstaller:profileinstaller:1.4.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.recyclerview:recyclerview:1.2.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.resourceinspection:resourceinspection-annotation:1.0.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.savedstate:savedstate-android:1.4.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.savedstate:savedstate-ktx:1.4.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.startup:startup-runtime:1.1.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.tracing:tracing-ktx:1.2.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.tracing:tracing:1.2.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.transition:transition:1.5.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.vectordrawable:vectordrawable-animated:1.1.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.vectordrawable:vectordrawable:1.1.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.versionedparcelable:versionedparcelable:1.1.1": {
+      "license": "Apache-2.0"
+    },
+    "androidx.viewpager2:viewpager2:1.0.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.viewpager:viewpager:1.0.0": {
+      "license": "Apache-2.0"
+    },
+    "androidx.webkit:webkit:1.14.0": {
+      "license": "Apache-2.0"
+    },
+    "com.fasterxml.jackson.core:jackson-annotations:2.15.3": {
+      "license": "Apache-2.0"
+    },
+    "com.fasterxml.jackson.core:jackson-core:2.15.3": {
+      "license": "Apache-2.0"
+    },
+    "com.fasterxml.jackson.core:jackson-databind:2.15.3": {
+      "license": "Apache-2.0"
+    },
+    "com.fasterxml.jackson.datatype:jackson-datatype-json-org:2.15.3": {
+      "license": "Apache-2.0"
+    },
+    "com.google.android.datatransport:transport-api:2.2.1": {
+      "license": "Apache-2.0"
+    },
+    "com.google.android.datatransport:transport-backend-cct:2.3.3": {
+      "license": "Apache-2.0"
+    },
+    "com.google.android.datatransport:transport-runtime:2.2.6": {
+      "license": "Apache-2.0"
+    },
+    "com.google.android.gms:play-services-base:18.5.0": {
+      "license": "Android Software Development Kit License"
+    },
+    "com.google.android.gms:play-services-basement:18.4.0": {
+      "license": "Android Software Development Kit License"
+    },
+    "com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1": {
+      "license": "ML Kit Terms of Service"
+    },
+    "com.google.android.gms:play-services-tasks:18.2.0": {
+      "license": "Android Software Development Kit License"
+    },
+    "com.google.android.material:material:1.13.0": {
+      "license": "Apache-2.0"
+    },
+    "com.google.android.odml:image:1.0.0-beta1": {
+      "license": "Android Software Development Kit License"
+    },
+    "com.google.auto.value:auto-value-annotations:1.6.3": {
+      "license": "Apache-2.0"
+    },
+    "com.google.errorprone:error_prone_annotations:2.15.0": {
+      "license": "Apache-2.0"
+    },
+    "com.google.firebase:firebase-annotations:16.0.0": {
+      "license": "Apache-2.0"
+    },
+    "com.google.firebase:firebase-components:16.1.0": {
+      "license": "Apache-2.0"
+    },
+    "com.google.firebase:firebase-encoders-json:17.1.0": {
+      "license": "Apache-2.0"
+    },
+    "com.google.firebase:firebase-encoders:16.1.0": {
+      "license": "Apache-2.0"
+    },
+    "com.google.guava:listenablefuture:1.0": {
+      "license": "Apache-2.0"
+    },
+    "com.google.mlkit:barcode-scanning-common:17.0.0": {
+      "license": "ML Kit Terms of Service"
+    },
+    "com.google.mlkit:barcode-scanning:17.3.0": {
+      "license": "ML Kit Terms of Service"
+    },
+    "com.google.mlkit:common:18.11.0": {
+      "license": "ML Kit Terms of Service"
+    },
+    "com.google.mlkit:vision-common:17.3.0": {
+      "license": "ML Kit Terms of Service"
+    },
+    "com.google.mlkit:vision-interfaces:16.3.0": {
+      "license": "ML Kit Terms of Service"
+    },
+    "crates.io:tauri-plugin-barcode-scanner:2.5.3": {
+      "license": "Apache-2.0 OR MIT (Tauri)",
+      "source": "https://docs.rs/crate/tauri-plugin-barcode-scanner/2.5.3/source/LICENSE_MIT"
+    },
+    "crates.io:tauri-plugin-deep-link:2.6.3": {
+      "license": "Apache-2.0 OR MIT (Tauri)",
+      "source": "https://docs.rs/crate/tauri-plugin-deep-link/2.6.3/source/LICENSE_MIT"
+    },
+    "crates.io:tauri-plugin-dialog:2.8.4": {
+      "license": "Apache-2.0 OR MIT (Tauri)",
+      "source": "https://docs.rs/crate/tauri-plugin-dialog/2.8.4/source/LICENSE_MIT"
+    },
+    "crates.io:tauri-plugin-fs:2.7.1": {
+      "license": "Apache-2.0 OR MIT (Tauri)",
+      "source": "https://docs.rs/crate/tauri-plugin-fs/2.7.1/source/LICENSE_MIT"
+    },
+    "crates.io:tauri-plugin-opener:2.7.3": {
+      "license": "Apache-2.0 OR MIT (Tauri)",
+      "source": "https://docs.rs/crate/tauri-plugin-opener/2.7.3/source/LICENSE_MIT"
+    },
+    "crates.io:tauri:2.12.7": {
+      "license": "Apache-2.0 OR MIT (Tauri)",
+      "source": "https://docs.rs/crate/tauri/2.12.7/source/LICENSE-MIT"
+    },
+    "javax.inject:javax.inject:1": {
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-stdlib:2.2.10": {
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0": {
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0": {
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3": {
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains:annotations:23.0.0": {
+      "license": "Apache-2.0"
+    },
+    "org.jspecify:jspecify:1.0.0": {
+      "license": "Apache-2.0"
+    },
+    "org.rustls:rustls-platform-verifier:0.2.0": {
+      "license": "Apache-2.0 OR MIT (rustls-platform-verifier)",
+      "source": "https://github.com/rustls/rustls-platform-verifier/tree/252e25161a91af476cbea620e29d277592d27ec7/android"
+    }
+  },
+  "licenses": {
+    "Android Software Development Kit License": {
+      "source": "https://developer.android.com/studio/terms.html (text from Android SDK platform 37.0 package.xml)",
+      "files": [
+        "android-SDK-License.txt"
+      ]
+    },
+    "Apache-2.0": {
+      "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "files": [
+        "android-Apache-2.0.txt"
+      ]
+    },
+    "BSD-3-Clause (libyuv)": {
+      "source": "https://chromium.googlesource.com/libyuv/libyuv/+/880aafb04485a7d0cc3cd2f5333dd6374921f316/LICENSE",
+      "files": [
+        "android-libyuv-BSD-3-Clause.txt"
+      ]
+    },
+    "MIT (Tauri)": {
+      "source": "Tauri and Tauri plugin license files in the published Cargo packages",
+      "files": [
+        "android-tauri-MIT.txt"
+      ]
+    },
+    "MIT (rustls-platform-verifier)": {
+      "source": "https://github.com/rustls/rustls-platform-verifier/blob/252e25161a91af476cbea620e29d277592d27ec7/LICENSE-MIT",
+      "files": [
+        "android-rustls-MIT.txt"
+      ]
+    },
+    "ML Kit Terms of Service": {
+      "source": "https://developers.google.com/ml-kit/terms and https://developers.google.com/terms",
+      "files": [
+        "android-ML-Kit-Terms.txt",
+        "android-Google-APIs-Terms.txt"
+      ]
+    }
+  }
+}

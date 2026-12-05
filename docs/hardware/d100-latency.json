@@ -1,0 +1,16 @@
+{
+  "clock": "single Rust Instant origin; integer milliseconds",
+  "complete": true,
+  "limitations": "publishing/coalescing at 250 ms; only offered fresh unique power samples; two animation frames and acknowledgement return included; no sensor-internal latency measured",
+  "maxMs": 86,
+  "medianMs": 52,
+  "method": "host BLE receipt to React effect, two requestAnimationFrame callbacks, and returned IPC acknowledgement; conservative rendering upper-bound proxy, not physical pixel timing",
+  "minMs": 14,
+  "p95Ms": 75,
+  "pendingEvictions": 0,
+  "sampleCount": 120,
+  "targetSamples": 120,
+  "applicationSource": "a73f779ac5453cda8a3d87ee713f850b85af5915",
+  "platform": "macOS 26.5.2 / arm64; visible packaged debug app; real FTMS",
+  "deviceProfile": "D100, manufacturer DECATHLON, model code 355194, firmware 0.108, Cog/Click"
+}

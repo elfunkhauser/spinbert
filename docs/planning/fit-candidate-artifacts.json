@@ -1,0 +1,89 @@
+{
+  "reviewed_on": "2026-10-09",
+  "method": "Exact crates.io artifacts inspected in temporary storage; no candidate code compiled, no dependency added, no SDK/profile/fixture copied into this repository. Metadata is evidence, not distribution clearance.",
+  "artifacts": [
+    {
+      "name": "fit-sdk-rust",
+      "version": "0.2.1",
+      "artifact_url": "https://static.crates.io/crates/fit-sdk-rust/fit-sdk-rust-0.2.1.crate",
+      "sha256": "0b96788152c6ada9557f700e67d50321dabb9aff5fab41ebe3e6da43cabebf35",
+      "repository": "https://github.com/Chen-Lim/fit-sdk-rust",
+      "commit": "52b5213d8961f5fe86c9979b15941e00872e5f78",
+      "path_in_vcs": "",
+      "declared_license": "Apache-2.0",
+      "rust_version": "1.75",
+      "dependencies": {
+        "chrono": {
+          "version": "0.4",
+          "features": [
+            "std"
+          ],
+          "optional": true,
+          "default-features": false
+        },
+        "smallvec": {
+          "version": "1.13",
+          "features": [
+            "const_generics"
+          ]
+        },
+        "thiserror": {
+          "version": "2.0"
+        }
+      }
+    },
+    {
+      "name": "rustyfit",
+      "version": "0.10.3",
+      "artifact_url": "https://static.crates.io/crates/rustyfit/rustyfit-0.10.3.crate",
+      "sha256": "07509579836cbc3cca701fac09d305aeab7bcd17b7274762ed0246267d1f2c8a",
+      "repository": "https://github.com/muktihari/rustyfit",
+      "commit": "92915bfd09fc8314c4da0d8d488637093c1ddf7e",
+      "path_in_vcs": "rustyfit",
+      "declared_license": "BSD-3-Clause",
+      "rust_version": "1.93",
+      "dependencies": {
+        "embedded-io": {
+          "version": "0.7.1"
+        },
+        "serde": {
+          "version": "1.0.228",
+          "features": [
+            "derive",
+            "alloc"
+          ],
+          "optional": true,
+          "default-features": false
+        }
+      }
+    },
+    {
+      "name": "fitparser",
+      "version": "0.10.0",
+      "artifact_url": "https://static.crates.io/crates/fitparser/fitparser-0.10.0.crate",
+      "sha256": "1294b34d7e0e59469d9331a7fb70a00c9cc5fb51401605b652754dfb58a6e7e6",
+      "repository": "https://github.com/stadelmanma/fitparse-rs",
+      "commit": "ab355035de91e4869736979ee287bc83c1e2e58e",
+      "path_in_vcs": "fitparser",
+      "declared_license": "MIT",
+      "rust_version": null,
+      "dependencies": {
+        "chrono": {
+          "version": "0.4",
+          "features": [
+            "serde"
+          ]
+        },
+        "nom": {
+          "version": "8"
+        },
+        "serde": {
+          "version": "1.0",
+          "features": [
+            "derive"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+# Source selection and distance — S1-07
+
+## Virtual / Trainer speed — TIW-180
+
+Settings → Dashboard → Speed defaults to **Virtual**, remembered on this device using the same local preference pattern as Power display. The recording actor applies the choice to the core source selector; React does not calculate speed or distance. Virtual speed uses the selected **instantaneous** power, the effective saved athlete body weight and the trainer's acknowledged simulation grade (hundredths of percent converted to a fraction). ERG, resistance and free ride use 0%. A requested but unacknowledged simulation target does not change the calculation. The three-second power display average never enters it. See [the road model and limits](workout-science.md#virtual-speed).
+
+With no body weight, Virtual falls back to Trainer and shows “Enter your weight for virtual speed”. There is no assumed weight. With weight but missing/stale power, virtual speed is missing: it does not switch to flywheel speed. It inherits the selected power sample's freshness and source. Speed/distance sensor pins remain remembered but apply only in Trainer mode.
+
+During virtual coverage, the existing selector integrates virtual speed over active time and **ignores all device/counter distance**, even if it is fresh. Pause, stale power, sleep and reconnection retain the existing coverage boundaries. Switching mode or changing weight/grade seals the preceding interval before applying the new model; later device counters start with a new baseline. A mid-ride switch can therefore produce an explicitly labeled mixed total, never an overlapping sum of trainer and virtual distance. Missing weight uses the existing Trainer rule (reported distance first, speed-time fallback).
+
+Canonical saved speed and distance are the values used live, in analysis and in FIT; historical rides are never recalculated using today's weight or preference. Original selected trainer/wheel speed continues to be sampled with its own coverage/source/quality and is retained alongside virtual speed in `activity_samples.metadata`. This additive metadata object is read alongside legacy five-element metadata arrays; no SQL migration is required. Trainer mode retains the existing speed field. Backup/restore validates and preserves both forms. “Raw” here means the existing coverage-weighted recording samples, not every BLE packet.
+
+Distance provenance extends `DistanceMethod` with `virtual_speed` and `mixed_virtual`. The same sparse distance-method event carries it to saved history and FIT diagnostics. History shows “Calculated from virtual speed and active time” or “Partly calculated from virtual speed and active time”; FIT records carry the selected speed and distance, but external applications may not display the provenance. `mixed_virtual` means some covered time used the virtual model and some used the Trainer rules. The recorded values are sufficient to reproduce analysis/export without adding a second integrator or requiring the model to be rerun.
+
+Implemented locally on 2026-10-08 in the existing `training-core` crate. This is pure domain logic, not a new desktop screen or a physical fallback-support claim. Native recording integration is S1-09; UI preferences/display are S1-10; end-to-end hardware acceptance remains S1-16.
+
+## Identity, inputs and ownership
+
+`SourceSelector` receives the existing typed `Measurement` (FTMS/HRS/CPS/CSC), now defined once in core and reused by the desktop host. It never scans, reads clocks, parses bytes a second time, writes BLE or touches SQLite. Host parsing/generation routing remains in place. A source is an opaque device ID plus measurement channel, with an explicit current generation. Different channels on one device are separate candidates; no averaging, summing duplicate streams or implicit trainer-controller selection.
+
+At most 128 sources and 128 entries per metric preference list are accepted. Empty IDs, excessive lengths, duplicate preferences, reused/decreasing generations, future FTMS field timestamps and backwards clocks fail explicitly. Closed/foreign generation input cannot repopulate a source. The host must serialize monotonic domain operations and distinguish receive timestamps from presentation time; FTMS fields retain their individual receipt timestamps.
+
+## Eligibility and transitions
+
+The shared canonical `activity::Metric` defines field expiry: 3,000 ms for power/cadence/speed/distance, 5,000 ms for HR. The existing power Session, FTMS sample freshness and counter silence policy reuse this definition; FTMS fragment-assembly deadlines remain a separate protocol rule. At the exact field expiry, the value is ineligible. Invalid/missing optional fields and duplicate/older timestamps do not extend valid sample coverage.
+
+Power remains signed, with measured zero valid. Other fields must be finite and nonnegative. HR zero or explicitly absent sensor contact is unavailable; unsupported contact reporting does not itself reject a watch/strap. Power and HR require measured quality. Cadence/speed/distance can carry estimates; zero cadence inferred from fresh unchanged counters is labeled estimated, silence is missing. CPS reporting offset compensation required is excluded from power selection until the flag clears. This eligibility choice does not perform calibration or infer a corrected value.
+
+Preferences are ordered per metric. Unlisted eligible sources are fallback candidates, deterministically ordered by opaque identity/channel; core does not infer device vendor, external-meter status or controller role from names. Desktop must supply the intended user/default priority in S1-10. If there is no eligible current source, select the first eligible candidate immediately. While a fallback remains eligible, a recovered higher-ranked source needs 2,000 ms of continuous valid coverage before automatic return. A gap resets that recovery window. An explicit preference change applies immediately to that metric only.
+
+Each result contains current selected values, their source/channel/generation and exact `valid_until_ms`, plus sparse `SourceChange` events and cumulative valid-segment distance. `next = None` denotes a data gap; detection timestamps do not replace field expiry timestamps. Recording integration must clip coverage to expiry even if a host tick arrives late. Repeated ticks do not emit repeated unchanged transitions. Each call returns its changes; core does not retain an unbounded event history.
+
+## Remembered desktop choices
+
+Choosing a channel in a metric's source picker pins that metric to the device's stable installation-local ID and measurement protocol. The recording actor loads the choices from SQLite before accepting telemetry. Generation, availability, and last readings are never restored. The first fresh eligible measurement from the matching channel can be used immediately.
+
+When the chosen channel is absent or stale, the picker names it and lets the rider choose another source or Automatic. Recording preserves the gap. A pinned distance channel also disables speed-derived distance during gaps. Automatic clears that metric's pin and uses the ordinary selection rules. Explicitly disconnecting equipment forgets all its pins. Unexpected loss and app shutdown retain them. Restoring ride data preserves this installation's equipment choices.
+
+## Distance boundaries
+
+Device cumulative meters are not session totals. Distance has its own ordered source selection (independent of instantaneous speed), per-source/generation baselines and an explicit active/paused recording gate. Start a new recording using `reset_distance`; use `set_active` at start/pause/resume. Activity lifecycle/SQLite acknowledgements remain owned by their existing modules.
+
+A newly selected source establishes a baseline; it contributes no earlier movement. Only subsequent eligible active intervals contribute meters and coverage. Switching A at 10,000 m to B at 3,000 m preserves accumulated session meters. The next B value at 3,010 m adds 10 m. Pause/resume, stale recovery, generation change and circumference change start new segments; no distance is bridged through them. Source values received before a new segment boundary cannot establish a post-boundary interval. Counter reset starts another baseline and emits a discontinuity, retaining previous totals.
+
+CPS/CSC reuse `CounterTracker` for event-time scales, wrap/reset rules, valid baselines and circumference. Without explicit circumference, wheel speed/distance remain missing; crank cadence can still be valid. Derived wheel deltas enter source cumulative meters once, not on every UI snapshot. The first eligible cumulative value after derivation is a baseline, so initial/unknown intervals are deliberately excluded rather than claimed as complete distance.
+
+For source cumulative meters, a decrease, an interval at/above the three-second expiry, or travel above the conservative 100 m/s application guard starts a new segment/discontinuity rather than adding a spike. The guard is not a physiological inference or protocol-specified trainer maximum. Valid zero travel contributes coverage. `DistanceTotal.available` means at least one known interval was accumulated, not that distance is currently fresh or complete; current eligibility is conveyed separately by the selected distance metric. Totals survive missing intervals, with retained coverage and gap provenance.
+
+## Verification and limits
+
+Sixteen virtual-time tests cover exact expiry/recovery boundaries, continuous recovery reset, independent per-field FTMS timestamps, signed/zero watts, HR contact/zero, CPS calibration gating, simultaneous channel identity, old generations, explicit preference scope, A/B cumulative counter switching, reset/jump/pause/stale/reconnect boundaries, known-zero coverage, counter protocol reuse/circumference changes, crank-only capability and input/capacity bounds.
+
+All 78 workspace Rust tests and seven IPC tests pass, alongside warnings-denied workspace Clippy, formatting, TypeScript/Vite, core dependency isolation and diff checks. No new dependency. No new production IPC command or trainer-control write. Source-selection runtime wiring, canonical one-second recording/checkpoints and visible preferences remain separate tickets; no new physical multi-source fallback or long-recording result is claimed here.
+
+## Stage 2 speed-derived distance, 2026-10-17
+
+The local implementation now calculates distance when no eligible reported/counter distance source covers the interval. The existing selector integrates the previously selected speed before replacing a receipt or changing a source. It holds that speed only through its existing three-second expiry and intersects coverage with active time. Each accepted interval is accumulated once, regardless of tick/render frequency. A valid zero speed earns zero meters and valid coverage. The same conservative 100 m/s guard applies to both methods; invalid or non-finite totals are not added.
+
+Eligible device/counter distance has priority over speed-time integration. If it expires while speed remains valid, calculation starts at the exact expiry boundary. A new reported source or a return from calculation establishes a fresh counter baseline. Its first cumulative value cannot recount the time already calculated. Counter discontinuities retain the existing conservative gap/reset policy; later values never backfill an unknown interval. Speed source preferences and generations remain owned by this same selector. Direct FTMS speed needs no bicycle wheel circumference; CPS/CSC wheel-derived speed keeps its existing requirement.
+
+Normal pause accepts known active time through the pause timestamp. Sleep invalidation skips unknown time; Capture interruption disables accumulation at its last accepted observation. Start resets only the new ride's totals and provenance. Reconnection, source changes, stale intervals, and invalidated generations retain their existing boundaries. No second recorder, integrator, or frontend distance state is introduced.
+
+`DistanceTotal` tracks total valid coverage and the subset calculated from speed. Its method is Device, SpeedTime, or Mixed. `SelectionUpdate.distance_source` retains the last covered contributor with the known cumulative total, including when that source later expires. Capture can therefore save a final endpoint without inventing movement or modifying a frozen fragment. Live current-source eligibility still comes from the selected fresh fields.
+
+Capture emits a sparse distance-method fact only when cumulative origin changes. The native writer stores it as an additive version-1 source event with `metric: Distance` and `distanceMethod: device|speed_time|mixed`; the SQL schema and sample metadata format remain unchanged. Saved history reads the method only through the last recorded distance endpoint and aggregates its actual source IDs. Existing backups retain these events. Legacy activities without that fact keep an unknown origin rather than receiving a guessed label.
+
+Live UI and saved history show Calculated from speed and active time or Partly calculated from speed and active time, with source and coverage information. FIT keeps the existing distance encoding and includes the calculation in export diagnostics. No claim is made that external receivers display this provenance.
+
+Verification adds five selector behavior tests, a Capture interruption test, and a real capture-to-SQLite integration test covering frozen endpoints, pause, method change, reopen, backup/restore, saved sources, and FIT diagnostics. Original 36 km/h for ten valid active minutes yields 6 km; 18 then 36 km/h for one minute each yields 0.9 km. See the [Stage 2 acceptance record](stage-2-acceptance.md#required-issue-criteria) for the physical D100 distance exercise and workout progression evidence.

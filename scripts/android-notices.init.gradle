@@ -1,0 +1,63 @@
+import groovy.json.JsonOutput
+import groovy.xml.XmlSlurper
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
+import org.gradle.api.artifacts.result.ResolvedArtifactResult
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+import org.gradle.maven.MavenModule
+import org.gradle.maven.MavenPomArtifact
+
+gradle.afterProject { project ->
+    if (project.path != ':app') return
+    project.tasks.register('androidNoticeReport') {
+        doLast {
+            def artifacts = [:]
+            def projects = [] as Set
+            def variants = project.configurations.findAll {
+                it.canBeResolved && it.name.endsWith('ReleaseRuntimeClasspath') && !it.name.contains('Test')
+            }.sort { it.name }
+            if (!variants) throw new GradleException('No Android release runtime configurations found')
+            variants.each { variant ->
+                // The artifact view omits platform constraints and metadata-only components.
+                variant.incoming.artifactView {
+                    componentFilter { it instanceof ModuleComponentIdentifier }
+                }.artifacts.artifacts.each { artifact ->
+                    def id = artifact.id.componentIdentifier
+                    artifacts[id.displayName] = id
+                }
+                variant.incoming.resolutionResult.allDependencies.each { dep ->
+                    if (dep instanceof UnresolvedDependencyResult) throw dep.failure
+                    def id = dep.selected.id
+                    if (id instanceof ProjectComponentIdentifier && id.projectPath != ':app') {
+                        projects.add(id.projectName)
+                    }
+                }
+            }
+
+            def pomLicenses
+            pomLicenses = { String coordinate, query, Set visited ->
+                if (!visited.add(coordinate)) throw new GradleException("Cyclic Maven parent for ${coordinate}")
+                def result = query.withArtifacts(MavenModule, MavenPomArtifact).execute()
+                def pom = result.resolvedComponents.collectMany { it.getArtifacts(MavenPomArtifact) }
+                    .find { it instanceof ResolvedArtifactResult }
+                if (!pom) throw new GradleException("Unable to resolve Maven POM for ${coordinate}")
+                def model = new XmlSlurper(false, false).parse(pom.file)
+                if (model.licenses.license.size()) {
+                    return model.licenses.license.collect { [name: it.name.text(), url: it.url.text()] }
+                }
+                if (!model.parent.size()) return []
+                def parent = [model.parent.groupId.text(), model.parent.artifactId.text(), model.parent.version.text()]
+                return pomLicenses(parent.join(':'), project.dependencies.createArtifactResolutionQuery()
+                    .forModule(*parent), visited)
+            }
+
+            def licenses = artifacts.collectEntries { coordinate, id ->
+                [(coordinate): pomLicenses(coordinate, project.dependencies.createArtifactResolutionQuery()
+                    .forComponents(id), [] as Set)]
+            }
+            println 'ANDROID_NOTICE_REPORT=' + JsonOutput.toJson([
+                variants: variants*.name, projects: projects.sort(), licenses: licenses,
+            ])
+        }
+    }
+}

@@ -1,0 +1,22 @@
+Rust dependencies
+=================
+
+SQLite is bundled via libsqlite3-sys and is dedicated to the public domain.
+For its source and copyright information, see https://www.sqlite.org/copyright.html.
+
+{{#each licenses}}
+-------------------------------------------------------------------------------
+{{id}} — {{{name}}}
+{{#each used_by}}
+{{#if crate.source}}
+- {{crate.name}} {{crate.version}} (https://crates.io/crates/{{crate.name}}/{{crate.version}})
+{{/if}}
+{{/each}}
+{{#if (eq id "MPL-2.0")}}
+The source code for the MPL-2.0-covered crates is available at the crates.io
+links above.
+{{/if}}
+
+{{{text}}}
+
+{{/each}}

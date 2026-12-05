@@ -1,0 +1,12 @@
+[workspace]
+members = ["crates/training-core", "apps/desktop/src-tauri"]
+default-members = ["crates/training-core"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.2"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+training-core = { path = "crates/training-core" }

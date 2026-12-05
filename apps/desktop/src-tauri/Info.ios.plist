@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSCameraUsageDescription</key>
+  <string>Scan the pairing code on your laptop.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Connect to your paired laptop to control its ride over Wi-Fi.</string>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>Spinbert connects to your trainer, power meter and heart-rate sensors.</string>
+</dict>
+</plist>

@@ -1,0 +1,12 @@
+{
+  "name": "spinbert",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@11.19.0",
+  "engines": { "node": ">=24.21.0 <25" },
+  "scripts": {
+    "release": "node scripts/build-downloads.mjs",
+    "notices": "node scripts/generate-notices.mjs",
+    "notices:android": "node scripts/generate-android-notices.mjs"
+  }
+}

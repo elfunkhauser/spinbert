@@ -1,0 +1,33 @@
+name: Bug or device report
+description: Something does not work, or report how a trainer or sensor behaves with Spinbert.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Steps to reproduce help a lot.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Spinbert version or commit
+      placeholder: v0.1.0 (from GitHub Releases) or a commit hash
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: macOS 26 (Apple Silicon), Windows 11, Android 16 …
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Trainer, sensors and controllers
+      description: Brand, model and firmware if you know it. See the compatibility guide for useful details.
+      placeholder: Wahoo KICKR CORE 2, firmware 1.2.3; Garmin HRM-Dual
+  - type: markdown
+    attributes:
+      value: Please do not attach personal ride files, OAuth tokens or device serial numbers. Report security problems privately, see SECURITY.md.
