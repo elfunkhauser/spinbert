@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { buildDownloads } from "./build-downloads.mjs";
 
-function fixture(t, macTarget = "x86_64-apple-darwin") {
+function fixture(t) {
   const repo = mkdtempSync(join(tmpdir(), "spinbert-downloads-"));
   t.after(() => rmSync(repo, { recursive: true, force: true }));
   mkdirSync(join(repo, "apps/desktop/src-tauri"), { recursive: true });
@@ -32,12 +32,12 @@ function fixture(t, macTarget = "x86_64-apple-darwin") {
     if (command === "gh") {
       if (args[0] === "api") return "";
       assert.deepEqual(args.slice(0, 3), ["release", "create", "v0.2.0"]);
-      assert.equal(readFileSync(args[3], "utf8"), macTarget);
+      assert.equal(readFileSync(args[3], "utf8"), "universal-apple-darwin");
       assert.equal(readFileSync(args[4], "utf8"), "x86_64-pc-windows-msvc");
       return "";
     }
     if (command === "cargo") return JSON.stringify({ target_directory: join(repo, "target") });
-    if (command === "rustc") return macTarget + "\n";
+    if (command === "rustup") return "aarch64-apple-darwin\nx86_64-apple-darwin\n";
     assert.equal(command, "corepack");
     const target = args[args.indexOf("--target") + 1];
     const bundle = args[args.indexOf("--bundles") + 1];
@@ -46,7 +46,7 @@ function fixture(t, macTarget = "x86_64-apple-darwin") {
     assert.equal(options.env.SPINBERT_STRAVA_URL, "https://spinbert-strava-origin.lukasfankhauser.at/");
     const dir = join(options.env.CARGO_TARGET_DIR, target, "release/bundle", bundle);
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, bundle === "dmg" ? "Spinbert_0.2.0_x64.dmg" : "Spinbert_0.2.0_x64-setup.exe"), target);
+    writeFileSync(join(dir, bundle === "dmg" ? "Spinbert_0.2.0_universal.dmg" : "Spinbert_0.2.0_x64-setup.exe"), target);
     return "";
   };
   return { repo, git, head, calls, logs, options: { repo, exec, log: text => logs.push(text), now: new Date("2026-12-02T12:00:00Z") } };
@@ -69,11 +69,19 @@ test("publishes both installers with release metadata and removes staging files"
 });
 
 test("dry run prints artifact paths without building or contacting GitHub", t => {
-  const f = fixture(t, "aarch64-apple-darwin");
+  const f = fixture(t);
   buildDownloads({ ...f.options, platform: "darwin", dryRun: true });
   assert.ok(!f.calls.some(([cmd]) => ["corepack", "gh"].includes(cmd)));
-  assert.ok(f.logs.some(line => line.includes(join("release", "bundle", "dmg", "Spinbert_0.2.0_aarch64.dmg"))));
+  assert.ok(f.logs.some(line => line.includes(join("universal-apple-darwin", "release", "bundle", "dmg", "Spinbert_0.2.0_universal.dmg"))));
   assert.ok(f.logs.some(line => line.includes("Spinbert-Windows-setup.exe")));
+});
+
+test("reports the missing Rust target before building", t => {
+  const f = fixture(t);
+  const exec = (command, args, options) => command === "rustup"
+    ? "x86_64-apple-darwin\n" : f.options.exec(command, args, options);
+  assert.throws(() => buildDownloads({ ...f.options, platform: "darwin", dryRun: true, exec }),
+    /rustup target add aarch64-apple-darwin/);
 });
 
 test("refuses staged, unstaged and untracked source changes before build tools", t => {

@@ -10,10 +10,10 @@ Installed apps need anonymous access to `latest.json` and the installer or archi
 
 Back up `~/.tauri/spinbert-updater.key` offline. Installed copies trust its public key. Keep the private key on the signing Mac and out of Git and GitHub Actions.
 
-Install the desktop dependencies and Corepack. Install the x86_64 Windows Rust target, `cargo-xwin`, NSIS, and LLVM for the cross-build. Keep Cargo's binary directory and `makensis` and LLVM on `PATH`. The first `cargo-xwin` run downloads the Windows SDK and MSVC runtime.
+Install the desktop dependencies and Corepack. Install both macOS Rust targets for the universal app. Install the x86_64 Windows Rust target, `cargo-xwin`, NSIS, and LLVM for the cross-build. Keep Cargo's binary directory and `makensis` and LLVM on `PATH`. The first `cargo-xwin` run downloads the Windows SDK and MSVC runtime.
 
 ```sh
-rustup target add x86_64-pc-windows-msvc
+rustup target add aarch64-apple-darwin x86_64-apple-darwin x86_64-pc-windows-msvc
 cargo install --locked cargo-xwin
 sudo port install nsis llvm-21 clang-21
 export PATH="${CARGO_HOME:-$HOME/.cargo}/bin:/opt/local/libexec/llvm-21/bin:$PATH"
@@ -26,7 +26,7 @@ and the native Tauri prerequisites on a Mac with the Windows cross-build tools
 listed above. Authenticate the GitHub CLI with access to the repository.
 
 1. Set the version in `apps/desktop/src-tauri/tauri.conf.json` and [regenerate the installer notices](licensing.md#installer-notices), then commit and push the source to `origin/main`.
-2. From a clean working tree, run `pnpm release` (or `corepack pnpm release`) at the repository root. It builds a DMG for the Rust host architecture and a Windows x64 NSIS installer using `cargo-xwin`.
+2. From a clean working tree, run `pnpm release` (or `corepack pnpm release`) at the repository root. It builds a universal macOS DMG for Intel and Apple silicon and a Windows x64 NSIS installer using `cargo-xwin`.
 3. The script publishes both installers as `Spinbert-macOS.dmg` and `Spinbert-Windows-setup.exe` on the latest GitHub Release. It uses `v<version>` for the tag and title and records the version, UTC build date and source commit in the release notes. An existing tag or release for that version stops publishing.
 
 `pnpm release --dry-run` previews the build commands, artifact names and notes.
@@ -43,7 +43,7 @@ so subsequent releases must carry the fixed-name installers and `latest.json` to
 
 1. Bump `version` in `apps/desktop/src-tauri/tauri.conf.json` and [regenerate the installer notices](licensing.md#installer-notices), then commit and push the release source. The version tag must be absent or point to that commit.
 2. If the local signing key has a password, supply it via `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` in the local build environment. A normal Tauri build requires no updater signing key.
-3. From a clean working tree, run `node scripts/release-desktop.mjs` at the repository root. The script builds the macOS archive for the Rust host architecture and cross-builds the Windows x86_64 NSIS installer with `cargo-xwin`. It signs both artifacts and publishes them and their `.sig` files with one `latest.json` in the GitHub release for the built commit. The release also carries the fixed-name DMG and Windows setup EXE used by the download links. The manifest lists `darwin-aarch64` or `darwin-x86_64` and `windows-x86_64`.
+3. From a clean working tree, run `node scripts/release-desktop.mjs` at the repository root. The script builds a universal macOS archive for Intel and Apple silicon and cross-builds the Windows x86_64 NSIS installer with `cargo-xwin`. It signs both artifacts and publishes them and their `.sig` files with one `latest.json` in the GitHub release for the built commit. The release also carries the fixed-name DMG and Windows setup EXE used by the download links. The manifest lists `darwin-aarch64` and `darwin-x86_64` with the same universal archive URL and signature, alongside `windows-x86_64`.
 
 The Windows installer lacks an Authenticode signature, so Windows SmartScreen can warn when you run it. Spinbert verifies the separate Tauri updater signature before launching the installer for an in-app update.
 

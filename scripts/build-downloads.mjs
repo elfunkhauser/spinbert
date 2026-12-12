@@ -10,6 +10,16 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 // Apps call the service directly so registration limits see the client address.
 export const officialStravaUrl = "https://spinbert-strava-origin.lukasfankhauser.at/";
 
+export const macTarget = "universal-apple-darwin";
+
+export function checkMacTargets(run) {
+  const installed = run("rustup", ["target", "list", "--installed"]).trim().split(/\s+/);
+  const missing = ["aarch64-apple-darwin", "x86_64-apple-darwin"].filter(target => !installed.includes(target));
+  if (missing.length) {
+    throw new Error(`Missing Rust targets for universal macOS builds. Run: rustup target add ${missing.join(" ")}`);
+  }
+}
+
 export function buildDownloads({ repo = root, platform = process.platform, dryRun = false,
   exec = execFileSync, log = console.log, now = new Date() } = {}) {
   if (platform !== "darwin") throw new Error("Build on macOS to produce both installers.");
@@ -46,11 +56,10 @@ export function buildDownloads({ repo = root, platform = process.platform, dryRu
   };
   if (!dryRun) checkRemote();
   const { target_directory: targetDir } = JSON.parse(run("cargo", ["metadata", "--format-version", "1", "--no-deps", "--locked"]));
-  const target = run("rustc", ["--print", "host-tuple"]).trim();
-  if (!/^(aarch64|x86_64)-apple-darwin$/.test(target)) throw new Error("Unsupported macOS Rust host.");
+  checkMacTargets(run);
   const builds = [
-    { target, bundle: "dmg", dir: targetDir, args: [],
-      name: `${productName}_${version}_${target.startsWith("aarch64") ? "aarch64" : "x64"}.dmg`,
+    { target: macTarget, bundle: "dmg", dir: targetDir, args: [],
+      name: `${productName}_${version}_universal.dmg`,
       destination: "Spinbert-macOS.dmg" },
     { target: "x86_64-pc-windows-msvc", bundle: "nsis", dir: join(targetDir, "windows"),
       args: ["--runner", "cargo-xwin"],

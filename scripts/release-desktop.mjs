@@ -4,7 +4,7 @@ import { homedir, tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { officialStravaUrl } from "./build-downloads.mjs";
+import { checkMacTargets, macTarget, officialStravaUrl } from "./build-downloads.mjs";
 
 const { values: { out, "base-url": baseUrl, config: override, "allow-insecure-test-build": allowInsecure } } = parseArgs({
   options: {
@@ -23,8 +23,8 @@ const run = (cmd, args) => execFileSync(cmd, args, { cwd: desktop, encoding: "ut
 const statusArgs = ["status", "--porcelain", "--untracked-files=all"];
 const head = out ? null : run("git", ["rev-parse", "HEAD"]);
 if (head && run("git", statusArgs)) throw new Error("Publishing requires a clean working tree.");
-const target = run("rustc", ["--print", "host-tuple"]);
-if (!/^(aarch64|x86_64)-apple-darwin$/.test(target)) throw new Error("Build on an Apple Silicon or Intel Mac.");
+if (!/^(aarch64|x86_64)-apple-darwin$/.test(run("rustc", ["--print", "host-tuple"]))) throw new Error("Build on an Apple Silicon or Intel Mac.");
+checkMacTargets(run);
 
 const defaults = JSON.parse(readFileSync(join(desktop, "src-tauri/tauri.conf.json"), "utf8"));
 const config = override === undefined ? {} : JSON.parse(
@@ -51,17 +51,17 @@ if (out) config.plugins = {
   },
 };
 const { target_directory } = JSON.parse(run("cargo", ["metadata", "--format-version", "1", "--no-deps", "--locked"]));
-const bundle = join(target_directory, target, "release/bundle/macos");
-const dmg = join(bundle, "../dmg", `${productName}_${version}_${target.startsWith("aarch64") ? "aarch64" : "x64"}.dmg`);
+const bundle = join(target_directory, macTarget, "release/bundle/macos");
+const dmg = join(bundle, "../dmg", `${productName}_${version}_universal.dmg`);
 const windowsTarget = "x86_64-pc-windows-msvc";
 const windowsTargetDir = join(target_directory, "windows");
 const builds = [
   {
-    platform: `darwin-${target.split("-")[0]}`, target, bundle,
+    platforms: ["darwin-aarch64", "darwin-x86_64"], target: macTarget, bundle,
     name: `${productName}.app.tar.gz`, args: head ? ["--bundles", "app,dmg"] : [], env: {},
   },
   {
-    platform: "windows-x86_64", target: windowsTarget,
+    platforms: ["windows-x86_64"], target: windowsTarget,
     bundle: join(windowsTargetDir, windowsTarget, "release/bundle/nsis"),
     name: `${productName}_${version}_x64-setup.exe`,
     args: ["--runner", "cargo-xwin", "--bundles", "nsis"],
@@ -87,14 +87,15 @@ for (const build of builds) {
     cwd: desktop, stdio: "inherit", env: { ...process.env, ...build.env, SPINBERT_STRAVA_URL: officialStravaUrl, TAURI_SIGNING_PRIVATE_KEY: key },
   });
   if (![artifact, signaturePath].every(path => statSync(path, { throwIfNoEntry: false })?.isFile())) {
-    throw new Error(`${build.platform} build did not produce ${build.name} and its signature.`);
+    throw new Error(`${build.target} build did not produce ${build.name} and its signature.`);
   }
   const signature = readFileSync(signaturePath, "utf8").trim();
-  if (!signature) throw new Error(`${build.platform} updater signature is empty.`);
+  if (!signature) throw new Error(`${build.target} updater signature is empty.`);
   if (!keyId(signature).equals(updaterKeyId)) {
-    throw new Error(`${build.platform} signature does not match the configured updater key.`);
+    throw new Error(`${build.target} signature does not match the configured updater key.`);
   }
-  platforms[build.platform] = { signature, url: new URL(encodeURIComponent(build.name), base).href };
+  const entry = { signature, url: new URL(encodeURIComponent(build.name), base).href };
+  for (const platform of build.platforms) platforms[platform] = entry;
   assets.push(artifact, signaturePath);
 }
 const dir = out ? resolve(out) : bundle;

@@ -25,6 +25,8 @@ const [command, ...args] = process.argv.slice(1);
 const targetDir = process.env.CARGO_TARGET_DIR;
 if (basename(command) === "rustc") {
   console.log("aarch64-apple-darwin");
+} else if (basename(command) === "rustup") {
+  console.log("aarch64-apple-darwin\\nx86_64-apple-darwin");
 } else if (basename(command) === "cargo") {
   console.log(JSON.stringify({ target_directory: targetDir }));
 } else {
@@ -47,7 +49,7 @@ if (basename(command) === "rustc") {
   writeFileSync(join(bundle, name + ".sig"), signature);
 }
 `, { mode: 0o700 });
-  for (const command of ["rustc", "cargo", "corepack"]) symlinkSync(stub, join(dir, command));
+  for (const command of ["rustc", "rustup", "cargo", "corepack"]) symlinkSync(stub, join(dir, command));
 
   const out = join(dir, "out");
   const pubkey = Buffer.from("fixture\nKjA123456789YWJj").toString("base64");
@@ -61,12 +63,13 @@ if (basename(command) === "rustc") {
   const windows = "Test Bike_0.2.0_x64-setup.exe";
   assert.deepEqual(readdirSync(out).sort(), [mac, mac + ".sig", windows, windows + ".sig", "latest.json"]);
   const read = name => readFileSync(join(out, name), "utf8");
-  assert.equal(read(mac), "aarch64-apple-darwin");
+  assert.equal(read(mac), "universal-apple-darwin");
   assert.equal(read(windows), "x86_64-pc-windows-msvc");
   assert.deepEqual(JSON.parse(read("latest.json")), {
     version: "0.2.0",
     platforms: {
       "darwin-aarch64": { signature: read(mac + ".sig"), url: "http://127.0.0.1:8787/Test%20Bike.app.tar.gz" },
+      "darwin-x86_64": { signature: read(mac + ".sig"), url: "http://127.0.0.1:8787/Test%20Bike.app.tar.gz" },
       "windows-x86_64": { signature: read(windows + ".sig"), url: "http://127.0.0.1:8787/Test%20Bike_0.2.0_x64-setup.exe" },
     },
   });
