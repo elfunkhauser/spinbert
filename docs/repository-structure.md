@@ -7,7 +7,6 @@
 | `apps/desktop/` | React and TypeScript UI, generated IPC bindings, and the native Tauri host |
 | `crates/training-core/` | Independent Rust training logic and protocol decoding |
 | `services/strava/` | Strava integration service and offline contract tests |
-| `site/` | Vercel config that forwards Strava OAuth callbacks and webhooks to the Strava service |
 | `scripts/` | Repository checks and hardware diagnostics |
 
 ## Desktop frontend
