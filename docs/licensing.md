@@ -91,4 +91,4 @@ Checked 2026-10-06. The [Training API](https://developer.garmin.com/gc-developer
 - Bluetooth qualification/trademark applicability determination.
 - Store rules, privacy policy and truthful supported-device/metric claims.
 
-None of these unresolved items blocks this private planning repository. They block the relevant release claim or dependent implementation, as specified in the backlog.
+None of these unresolved items blocks publishing the source code. They block the relevant release claim or dependent implementation, as specified in the backlog.

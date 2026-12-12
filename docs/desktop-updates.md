@@ -4,7 +4,7 @@ Spinbert release builds check for updates on startup on macOS and Windows. Debug
 
 If the startup check fails, Spinbert shows **Couldn’t check for updates** once training is idle. Dismiss the notice to continue. Spinbert checks again on its next launch.
 
-Installed apps need anonymous access to `latest.json` and the installer or archive it references. The configured endpoint is `https://github.com/elfunkhauser/spinbert/releases/latest/download/latest.json`. The repository is currently private. Make it public before distributing updates through that endpoint, or serve the manifest and bundles from a public endpoint configured in the app.
+Installed apps need anonymous access to `latest.json` and the installer or archive it references. The configured endpoint is `https://github.com/elfunkhauser/spinbert/releases/latest/download/latest.json`. The repository is public, so GitHub serves both without sign-in. To serve updates elsewhere, configure a different public endpoint in the app.
 
 ## Prepare the signing Mac
 
@@ -27,7 +27,7 @@ listed above. Authenticate the GitHub CLI with access to the repository.
 
 1. Set the version in `apps/desktop/src-tauri/tauri.conf.json` and [regenerate the installer notices](licensing.md#installer-notices), then commit and push the source to `origin/main`.
 2. From a clean working tree, run `pnpm release` (or `corepack pnpm release`) at the repository root. It builds a DMG for the Rust host architecture and a Windows x64 NSIS installer using `cargo-xwin`.
-3. The script publishes both installers as `Spinbert-macOS.dmg` and `Spinbert-Windows-setup.exe` on the latest GitHub Release. It uses `v<version>` for the tag and title and records the version, UTC build date and source commit in the release notes. An existing tag or release for that version stops publishing. The repository is currently private, so the asset links require repository access until it is public.
+3. The script publishes both installers as `Spinbert-macOS.dmg` and `Spinbert-Windows-setup.exe` on the latest GitHub Release. It uses `v<version>` for the tag and title and records the version, UTC build date and source commit in the release notes. An existing tag or release for that version stops publishing.
 
 `pnpm release --dry-run` previews the build commands, artifact names and notes.
 It checks the local working tree and build setup and skips remote checks.

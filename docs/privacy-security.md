@@ -63,7 +63,7 @@ Optional sync needs a design gate for encryption, trusted services, account reco
 
 ## Training intelligence and launch
 
-Training recommendations are estimates with known inputs and uncertainty; no injury diagnosis or medical promises. Later clinical/health claims, health-platform integrations, store data disclosures and jurisdiction-specific privacy obligations require separate review. Brand/trademark, dependency and Bluetooth distribution checks are release gates, not assertions that a private planning repository is already cleared.
+Training recommendations are estimates with known inputs and uncertainty; no injury diagnosis or medical promises. Later clinical/health claims, health-platform integrations, store data disclosures and jurisdiction-specific privacy obligations require separate review. Brand/trademark, dependency and Bluetooth distribution checks are release gates, not assertions that the project is already cleared.
 
 LLM/model data transmission is explicit opt-in with preview and minimal necessary input. Model output is untrusted and has no direct trainer-control or database authority. Any suggested plan edit goes through validated native/core operations and user review.
 
