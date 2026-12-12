@@ -14,7 +14,7 @@
 </div>
 
 > [!NOTE]
-> Spinbert is under active development. Expect rough edges, and check the [hardware support limits](docs/compatibility.md) before connecting your equipment. Screenshots use simulated preview data.
+> Spinbert is under active development and already works: it records real rides with smart trainers and heart-rate sensors, runs structured workouts and analyzes saved rides. Try it with the installers below, or build and test it in your own development environment (see [Development](#development)). Expect rough edges, and check the [hardware support limits](docs/compatibility.md) before connecting your equipment. Screenshots use simulated preview data.
 
 ## Download
 
@@ -23,7 +23,7 @@
 | macOS | [Download DMG](https://github.com/elfunkhauser/spinbert/releases/latest/download/Spinbert-macOS.dmg) |
 | Windows | [Download setup EXE](https://github.com/elfunkhauser/spinbert/releases/latest/download/Spinbert-Windows-setup.exe) |
 
-See [GitHub Releases](https://github.com/elfunkhauser/spinbert/releases) and the [changelog](CHANGELOG.md). These builds are unsigned for OS distribution: macOS Gatekeeper or Windows SmartScreen may warn or block installation. Windows has [native simulator QA](docs/windows-qa-2026-12-01.md); physical trainer acceptance is currently on macOS.
+See [GitHub Releases](https://github.com/elfunkhauser/spinbert/releases) and the [changelog](CHANGELOG.md). These builds are unsigned for OS distribution: macOS Gatekeeper or Windows SmartScreen may warn or block installation. The macOS and iOS apps will soon be signed and notarized with an Apple Developer account. Windows has [native simulator QA](docs/windows-qa-2026-12-01.md); physical trainer acceptance is currently on macOS.
 
 iOS and Android are in development toward sideloadable test builds. Physical-device acceptance and store releases are still ahead.
 
