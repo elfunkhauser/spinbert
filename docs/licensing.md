@@ -32,12 +32,12 @@ The generator includes upstream notices for `alloc-stdlib` and the Microsoft Web
 
 | Asset | Provenance |
 | --- | --- |
-| App icons and in-app mark | The Bert wheel artwork entered the repository in commit `007f8de`. The desktop PNG, ICNS and ICO were generated from [the app icon SVG](../apps/desktop/src-tauri/icons/app-icon.svg). The in-app and README mark SVGs are identical. The desktop Strava confirmation page embeds the same artwork. The Android and iOS launcher icons were updated to use the Spinbert icon in `a235b54`. Android also retains the original Tauri scaffold launcher drawables from `836c22f`. |
-| macOS installer backdrop | [DMG background](../apps/desktop/src-tauri/icons/dmg-background.png), made in-house on 2026-12-03. The arrow artwork was added in `9792db7` and rendered at Retina resolution in `24bada8`. |
+| App icons and in-app mark | The Bert wheel artwork replaced the app icon and brand mark on 2026-11-11. The desktop PNG, ICNS and ICO were generated from [the app icon SVG](../apps/desktop/src-tauri/icons/app-icon.svg). The in-app and README mark SVGs are identical. The desktop Strava confirmation page embeds the same artwork. The Android and iOS launcher icons were updated to use the Spinbert icon on 2026-11-26. Android also retains the original Tauri scaffold launcher drawables added with the Tauri mobile host on 2026-11-24. |
+| macOS installer backdrop | [DMG background](../apps/desktop/src-tauri/icons/dmg-background.png), made in-house on 2026-12-03. The arrow artwork was added on 2026-12-03 and rendered at Retina resolution the same day. |
 | README mark and screenshots | The five screenshots came from the Spinbert website assets and show simulated development preview data. See [image provenance](images/README.md). |
 | App fonts | The app bundles Inter, Barlow Condensed and Nunito from Fontsource packages declared in [the desktop manifest](../apps/desktop/package.json). Their SIL Open Font License 1.1 texts appear in the [installer notices](../licenses/THIRD-PARTY-NOTICES.txt). |
 | UI icons | The app uses Lucide icons under ISC and Feather-derived icons under MIT, as listed in the [installer notices](../licenses/THIRD-PARTY-NOTICES.txt). |
-| Connect with Strava button | Strava's official button graphic was added in `6b57975`. It remains third-party branding. See [Strava brand guidelines](https://developers.strava.com/guidelines/). |
+| Connect with Strava button | Strava's official button graphic was added on 2026-12-05. It remains third-party branding. See [Strava brand guidelines](https://developers.strava.com/guidelines/). |
 
 ## FIT
 

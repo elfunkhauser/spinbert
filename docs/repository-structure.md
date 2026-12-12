@@ -9,6 +9,8 @@
 | `services/strava/` | Strava integration service and offline contract tests |
 | `scripts/` | Repository checks and hardware diagnostics |
 
+Commit references in the hardware, stage acceptance, Stage 0 follow-up and Windows QA records point to private pre-release history outside this repository.
+
 ## Desktop frontend
 
 | Under `apps/desktop/src/` | Purpose |

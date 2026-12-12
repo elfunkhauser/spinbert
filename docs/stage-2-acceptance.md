@@ -4,7 +4,7 @@
 
 The D100 resistance and slope modes remain unavailable on firmware 0.108. Click V2 and Target Power Smooth remain optional. Public distribution has a separate review.
 
-Audit date: 2026-10-18. Application baseline: `4481ad9`. The live GitHub milestone is **Stage 2 — Structured workouts and ERG**, milestone 3. Its 23 issues were read through the repository API. C1, C2 and so on below refer to each issue's ordered Acceptance criteria as read on this date. The earlier planning-only authorization wording is historical; the owner subsequently authorized Stage 2 implementation and the model. No issue was closed or pushed during this audit.
+Audit date: 2026-10-18. Application baseline: `4481ad9`. The pre-release tracker listed **Stage 2 — Structured workouts and ERG** as milestone 3. Its 23 issues were read through the pre-release repository API. C1, C2 and so on below refer to each issue's ordered Acceptance criteria as read on this date. The earlier planning-only authorization wording is historical; the owner subsequently authorized Stage 2 implementation and the model. No issue was closed or pushed during this audit.
 
 **Local** means code/document review plus the automated or native evidence stated below. It does not mean physical acceptance, external receiver compatibility or public-release approval. **Open** means the required evidence is absent. Every required issue remains subject to its scope and the common #44 hardware gate.
 

@@ -20,4 +20,4 @@ Renaming the product should not change domain APIs. Brand clearance remains a la
 
 ## Product rename — 2026-10-07
 
-The owner renamed the product and private repository to **Spinbert** (`elfunkhauser/spinbert`). Update display names and repository references; retain generic technical names. Keep the existing bundle identifier `io.github.elfunkhauser.yeetletics` stable to preserve application identity, local data paths and OS permissions. The local checkout directory is independent of the product name. Existing GitHub issue/milestone numbers and history remain intact.
+The owner renamed the product and private repository to **Spinbert** (`elfunkhauser/spinbert`). Update display names and repository references; retain generic technical names. Keep the existing bundle identifier `io.github.elfunkhauser.yeetletics` stable to preserve application identity, local data paths and OS permissions. The local checkout directory is independent of the product name. The rename preserved issue and milestone numbers and history in the pre-release repository.
