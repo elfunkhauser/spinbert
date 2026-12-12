@@ -8,7 +8,7 @@ Installed apps need anonymous access to `latest.json` and the installer or archi
 
 ## Prepare the signing Mac
 
-Back up `~/.tauri/spinbert-updater.key` securely. Installed copies trust its public key. Keep the private key on the signing Mac and out of Git and GitHub Actions.
+Back up `~/.tauri/spinbert-updater.key` offline. Installed copies trust its public key. Keep the private key on the signing Mac and out of Git and GitHub Actions.
 
 Install the desktop dependencies and Corepack. Install the x86_64 Windows Rust target, `cargo-xwin`, NSIS, and LLVM for the cross-build. Keep Cargo's binary directory and `makensis` and LLVM on `PATH`. The first `cargo-xwin` run downloads the Windows SDK and MSVC runtime.
 

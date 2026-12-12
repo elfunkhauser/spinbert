@@ -2,7 +2,7 @@
   "name": "training-desktop",
   "private": true,
   "license": "MIT",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "type": "module",
   "packageManager": "pnpm@11.19.0",
   "engines": { "node": ">=24.21.0 <25" },
