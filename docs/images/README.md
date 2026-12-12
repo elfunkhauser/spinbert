@@ -1,6 +1,6 @@
 ﻿# README images
 
-The five WebP screenshots were copied unchanged from the Spinbert website repository's `assets/` directory. They were captured from the app's local mocked development preview using simulated data. They are illustrative UI previews, not real ride records or hardware acceptance evidence. Phone and tablet screenshots do not establish native mobile support.
+The six WebP screenshots, including the phone remote control preview, were captured from the app's simulated preview on 2026-12-12. These illustrative UI previews use synthetic ride data. Physical-device acceptance and native mobile support are tracked separately.
 
 `brand-mark.svg` is identical to the [in-app mark](../../apps/desktop/public/brand-mark.svg).
 

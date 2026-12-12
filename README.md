@@ -50,6 +50,9 @@ iOS and Android are in development toward sideloadable test builds. Physical-dev
     <td align="center"><img src="docs/images/tablet-landscape-ride-workout.webp" alt="Tablet layout preview of a workout"><br><strong>Tablet layout preview</strong></td>
     <td align="center"><img src="docs/images/phone-ride-workout.webp" height="320" alt="Phone layout preview of a workout"><br><strong>Phone layout preview</strong></td>
   </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/images/phone-remote-control.webp" height="320" alt="Phone connected to the desktop during a ramp test, showing live metrics and ride controls"><br><strong>Phone remote control</strong></td>
+  </tr>
 </table>
 
 All images show simulated data. Mobile layouts are previews, not evidence of physical-device support.
@@ -142,4 +145,4 @@ Contributions and device reports are welcome. Read [CONTRIBUTING.md](CONTRIBUTIN
 
 Project-owned code and documentation are [MIT licensed](LICENSE). Dependencies and third-party material retain their own terms; see [licensing notes](docs/licensing.md).
 
-The interface uses Inter, Barlow Condensed and Nunito under the SIL Open Font License 1.1. Preview images come from Spinbert's website assets and use simulated data; the logo comes from this repository. See [image provenance](docs/images/README.md).
+The interface uses Inter, Barlow Condensed and Nunito under the SIL Open Font License 1.1. Preview images were captured from Spinbert's simulated preview. The logo comes from this repository. See [image provenance](docs/images/README.md).
