@@ -4,6 +4,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-12
+
+### Changed
+
+- macOS builds are now universal and run natively on Intel and Apple silicon.
+
 ## [0.1.4] - 2026-12-12
 
 ### Changed
@@ -48,7 +54,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Published the first macOS and Windows installers on GitHub Releases. This release includes smart trainer control, structured workouts, local ride history, FIT export, optional Strava upload and phone remote control.
 
-[Unreleased]: https://github.com/elfunkhauser/spinbert/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/elfunkhauser/spinbert/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/elfunkhauser/spinbert/releases/tag/v0.1.5
 [0.1.4]: https://github.com/elfunkhauser/spinbert/releases/tag/v0.1.4
 [0.1.3]: https://github.com/elfunkhauser/spinbert/releases/tag/v0.1.3
 [0.1.2]: https://github.com/elfunkhauser/spinbert/releases/tag/v0.1.2
