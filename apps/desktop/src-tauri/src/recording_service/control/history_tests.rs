@@ -322,7 +322,19 @@ async fn full_history_buffer_blocks_targets_but_reserves_cleanup_and_flushes_aft
         "repeated cleanup must not overflow the reserved slot"
     );
     drop(held);
-    service.await_control_history().await.unwrap();
+    // The actor polls completions for 65 serial writes. Allow the full backlog
+    // to drain independently of the shorter shutdown timeout.
+    tokio::time::timeout(Duration::from_secs(30), async {
+        let mut poll = tokio::time::interval(Duration::from_millis(100));
+        loop {
+            if service.input.control.lock().unwrap().history.idle() {
+                break;
+            }
+            poll.tick().await;
+        }
+    })
+    .await
+    .expect("full control history buffer did not drain after writer release");
     let store = service.store.as_ref().unwrap();
     let first = store
         .with_database(|db| db.control_procedures("ride", 0))

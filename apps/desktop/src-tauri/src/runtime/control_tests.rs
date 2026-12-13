@@ -184,6 +184,18 @@ fn staying_after_a_failed_shutdown_disconnect_keeps_the_trainer_connected() {
         let strap = "simulated-hr";
         runtime.connect(id, None).await.unwrap();
         runtime.connect_sensor(strap).await.unwrap();
+        // The connect calls enqueue events that the runtime ingests separately.
+        eventually(|| {
+            let state = runtime.lock().unwrap();
+            (state.core.snapshot().connection == ConnectionState::Connected
+                && state
+                    .sensors
+                    .statuses()
+                    .iter()
+                    .any(|sensor| sensor.device_id == strap && sensor.connected))
+            .then_some(())
+        })
+        .await;
         {
             let mut transport = runtime.transport.lock().await;
             let Some(Transport::Simulated(simulator)) = transport.as_mut() else {
